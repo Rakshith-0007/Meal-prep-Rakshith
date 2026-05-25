@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FuelPrep — Gym Nutrition & Meal Planning</title>
+  <meta name="description" content="The ultimate meal prep tool for gym-goers. Discover high-protein recipes, generate grocery lists, log your meals, and track calories & macros daily." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-animation">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <div class="app-shell">
+
+    <!-- ═══════════ SIDEBAR ═══════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-avatar"></div>
+        <div>
+          <h1 class="sidebar-name">FuelPrep</h1>
+          <p class="sidebar-sub">Gym Nutrition Hub</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" id="nav-dashboard">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#meals" class="nav-item" id="nav-meals">
+          <span class="material-symbols-outlined">restaurant_menu</span>
+          <span>Meal Plans</span>
+        </a>
+        <a href="#recipes" class="nav-item" id="nav-recipes">
+          <span class="material-symbols-outlined">menu_book</span>
+          <span>Recipes</span>
+        </a>
+        <a href="#grocery" class="nav-item" id="nav-grocery">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          <span>Grocery List</span>
+        </a>
+        <a href="#log" class="nav-item" id="nav-log">
+          <span class="material-symbols-outlined">edit_note</span>
+          <span>Food Log</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ═══════════ MAIN ═══════════ -->
+    <main class="main-content">
+      <!-- Top bar -->
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Toggle sidebar">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="topbar-brand">
+          <span class="brand-dot"></span>
+          <span class="brand-text">Fuel<span class="brand-bold">Prep</span></span>
+        </div>
+        <div class="topbar-search">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input type="text" placeholder="Search recipes, meals..." id="search-input" />
+        </div>
+        <div class="topbar-profile" id="topbar-profile">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+      </header>
+
+      <!-- ═══════════ SECTION: DASHBOARD ═══════════ -->
+      <section id="dashboard" class="page-section active-section">
+        <div class="section-intro">
+          <h2 class="page-title">Today's <span class="accent">Dashboard</span></h2>
+          <p class="page-desc">Track your daily nutrition at a glance. Stay on top of your macros.</p>
+        </div>
+
+        <!-- Daily Stats Row -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon cal-icon">
+              <span class="material-symbols-outlined">local_fire_department</span>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Calories</span>
+              <span class="stat-value" id="stat-cal">0</span>
+              <span class="stat-target">/ 2,200 kcal</span>
+            </div>
+            <div class="stat-bar"><div class="stat-bar-fill cal-fill" id="cal-bar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon pro-icon">
+              <span class="material-symbols-outlined">fitness_center</span>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Protein</span>
+              <span class="stat-value" id="stat-pro">0g</span>
+              <span class="stat-target">/ 150g</span>
+            </div>
+            <div class="stat-bar"><div class="stat-bar-fill pro-fill" id="pro-bar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon carb-icon">
+              <span class="material-symbols-outlined">grain</span>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Carbs</span>
+              <span class="stat-value" id="stat-carb">0g</span>
+              <span class="stat-target">/ 250g</span>
+            </div>
+            <div class="stat-bar"><div class="stat-bar-fill carb-fill" id="carb-bar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon fat-icon">
+              <span class="material-symbols-outlined">water_drop</span>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Fats</span>
+              <span class="stat-value" id="stat-fat">0g</span>
+              <span class="stat-target">/ 70g</span>
+            </div>
+            <div class="stat-bar"><div class="stat-bar-fill fat-fill" id="fat-bar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <!-- Today's Logged Meals -->
+        <div class="card glass-card">
+          <div class="card-header">
+            <h3>Today's Meals</h3>
+            <button class="btn-accent btn-sm" id="quick-log-btn">
+              <span class="material-symbols-outlined">add</span> Quick Log
+            </button>
+          </div>
+          <div class="logged-meals" id="logged-meals">
+            <div class="empty-state" id="empty-log">
+              <span class="material-symbols-outlined empty-icon">restaurant</span>
+              <p>No meals logged yet today.</p>
+              <p class="empty-hint">Click "Quick Log" to add your first meal.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ SECTION: MEAL PLANS ═══════════ -->
+      <section id="meals" class="page-section">
+        <div class="section-intro">
+          <h2 class="page-title">Meal <span class="accent">Plans</span></h2>
+          <p class="page-desc">Precision-engineered Indian nutrition for your training days. Filter by your goal.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="tab active" data-filter="all">All Meals</button>
+          <button class="tab" data-filter="high-protein">High Protein</button>
+          <button class="tab" data-filter="low-carb">Low Carb</button>
+          <button class="tab" data-filter="mass-gain">Mass Gain</button>
+        </div>
+
+        <!-- Meal Cards -->
+        <div class="meal-cards" id="meal-cards">
+          <!-- Card 1 -->
+          <div class="meal-card glass-card" data-category="high-protein">
+            <div class="meal-card-body">
+              <div class="meal-tags">
+                <span class="tag tag-primary">Muscle Building</span>
+                <span class="tag tag-dim">Vegetarian</span>
+              </div>
+              <h3 class="meal-title">Paneer Bhurji & Multigrain Roti</h3>
+              <p class="meal-desc">Spiced scrambled cottage cheese with bell peppers, served with high-fiber multigrain flatbread for sustained energy.</p>
+              <div class="macros">
+                <div class="macro"><span class="macro-label">Calories</span><span class="macro-val accent">450 kcal</span></div>
+                <div class="macro"><span class="macro-label">Protein</span><span class="macro-val">25g</span></div>
+                <div class="macro"><span class="macro-label">Carbs</span><span class="macro-val">35g</span></div>
+                <div class="macro"><span class="macro-label">Fats</span><span class="macro-val">22g</span></div>
+              </div>
+              <div class="meal-actions">
+                <button class="btn-glow" onclick="showRecipeModal('paneer')">View Recipe & Grocery List</button>
+                <button class="btn-ghost-sm log-meal-btn" data-cal="450" data-pro="25" data-carb="35" data-fat="22" data-name="Paneer Bhurji & Roti">+ Log This</button>
+              </div>
+            </div>
+            <div class="meal-card-img">🧀</div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="meal-card glass-card" data-category="high-protein">
+            <div class="meal-card-body">
+              <div class="meal-tags">
+                <span class="tag tag-primary">Elite Recovery</span>
+                <span class="tag tag-dim">Lean Meat</span>
+              </div>
+              <h3 class="meal-title">Chicken Tikka & Quinoa Pilaf</h3>
+              <p class="meal-desc">Clay-oven roasted chicken breast marinated in yogurt and spices, served over nutrient-dense quinoa and pea pilaf.</p>
+              <div class="macros">
+                <div class="macro"><span class="macro-label">Calories</span><span class="macro-val accent">580 kcal</span></div>
+                <div class="macro"><span class="macro-label">Protein</span><span class="macro-val">45g</span></div>
+                <div class="macro"><span class="macro-label">Carbs</span><span class="macro-val">40g</span></div>
+                <div class="macro"><span class="macro-label">Fats</span><span class="macro-val">18g</span></div>
+              </div>
+              <div class="meal-actions">
+                <button class="btn-glow" onclick="showRecipeModal('chicken')">View Recipe & Grocery List</button>
+                <button class="btn-ghost-sm log-meal-btn" data-cal="580" data-pro="45" data-carb="40" data-fat="18" data-name="Chicken Tikka & Quinoa">+ Log This</button>
+              </div>
+            </div>
+            <div class="meal-card-img">🍗</div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="meal-card glass-card" data-category="low-carb">
+            <div class="meal-card-body">
+              <div class="meal-tags">
+                <span class="tag tag-primary">Lean Shred</span>
+                <span class="tag tag-dim">Pescetarian</span>
+              </div>
+              <h3 class="meal-title">Dal Tadka & Grilled Masala Fish</h3>
+              <p class="meal-desc">High-protein yellow lentils tempered with cumin and garlic, paired with lean grilled masala-marinated fish fillets.</p>
+              <div class="macros">
+                <div class="macro"><span class="macro-label">Calories</span><span class="macro-val accent">620 kcal</span></div>
+                <div class="macro"><span class="macro-label">Protein</span><span class="macro-val">38g</span></div>
+                <div class="macro"><span class="macro-label">Carbs</span><span class="macro-val">50g</span></div>
+                <div class="macro"><span class="macro-label">Fats</span><span class="macro-val">15g</span></div>
+              </div>
+              <div class="meal-actions">
+                <button class="btn-glow" onclick="showRecipeModal('dal')">View Recipe & Grocery List</button>
+                <button class="btn-ghost-sm log-meal-btn" data-cal="620" data-pro="38" data-carb="50" data-fat="15" data-name="Dal Tadka & Fish">+ Log This</button>
+              </div>
+            </div>
+            <div class="meal-card-img">🐟</div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="meal-card glass-card" data-category="mass-gain">
+            <div class="meal-card-body">
+              <div class="meal-tags">
+                <span class="tag tag-primary">Mass Gain</span>
+                <span class="tag tag-dim">Vegetarian</span>
+              </div>
+              <h3 class="meal-title">Chole Bhature & Lassi</h3>
+              <p class="meal-desc">Hearty spiced chickpea curry with deep-fried fluffy bread, served with a thick sweet lassi for maximum calorie surplus.</p>
+              <div class="macros">
+                <div class="macro"><span class="macro-label">Calories</span><span class="macro-val accent">780 kcal</span></div>
+                <div class="macro"><span class="macro-label">Protein</span><span class="macro-val">28g</span></div>
+                <div class="macro"><span class="macro-label">Carbs</span><span class="macro-val">85g</span></div>
+                <div class="macro"><span class="macro-label">Fats</span><span class="macro-val">32g</span></div>
+              </div>
+              <div class="meal-actions">
+                <button class="btn-glow" onclick="showRecipeModal('chole')">View Recipe & Grocery List</button>
+                <button class="btn-ghost-sm log-meal-btn" data-cal="780" data-pro="28" data-carb="85" data-fat="32" data-name="Chole Bhature & Lassi">+ Log This</button>
+              </div>
+            </div>
+            <div class="meal-card-img">🫘</div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="meal-card glass-card" data-category="high-protein low-carb">
+            <div class="meal-card-body">
+              <div class="meal-tags">
+                <span class="tag tag-primary">Pre-Workout</span>
+                <span class="tag tag-dim">Egg-based</span>
+              </div>
+              <h3 class="meal-title">Egg Bhurji & Millet Roti</h3>
+              <p class="meal-desc">Spiced scrambled eggs with onions, tomatoes and green chilies. Paired with protein-rich millet flatbread.</p>
+              <div class="macros">
+                <div class="macro"><span class="macro-label">Calories</span><span class="macro-val accent">380 kcal</span></div>
+                <div class="macro"><span class="macro-label">Protein</span><span class="macro-val">28g</span></div>
+                <div class="macro"><span class="macro-label">Carbs</span><span class="macro-val">30g</span></div>
+                <div class="macro"><span class="macro-label">Fats</span><span class="macro-val">16g</span></div>
+              </div>
+              <div class="meal-actions">
+                <button class="btn-glow" onclick="showRecipeModal('egg')">View Recipe & Grocery List</button>
+                <button class="btn-ghost-sm log-meal-btn" data-cal="380" data-pro="28" data-carb="30" data-fat="16" data-name="Egg Bhurji & Millet Roti">+ Log This</button>
+              </div>
+            </div>
+            <div class="meal-card-img">🥚</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ SECTION: RECIPES (shown via modal) ═══════════ -->
+      <section id="recipes" class="page-section">
+        <div class="section-intro">
+          <h2 class="page-title">Recipe <span class="accent">Library</span></h2>
+          <p class="page-desc">Step-by-step cooking instructions with exact grocery lists. Everything you need to cook at home.</p>
+        </div>
+        <p class="page-hint">👆 Click "View Recipe & Grocery List" on any meal above to see the full recipe and the exact groceries you need to buy.</p>
+      </section>
+
+      <!-- ═══════════ SECTION: GROCERY ═══════════ -->
+      <section id="grocery" class="page-section">
+        <div class="section-intro">
+          <h2 class="page-title">Grocery <span class="accent">List</span></h2>
+          <p class="page-desc">Your auto-generated shopping list based on your selected meals. Check items off as you shop.</p>
+        </div>
+        <div class="card glass-card">
+          <div class="card-header">
+            <h3>This Week's Groceries</h3>
+            <button class="btn-accent btn-sm" id="clear-grocery">Clear All</button>
+          </div>
+          <ul class="grocery-list" id="grocery-list">
+            <li><label><input type="checkbox" /> Paneer — 400g</label></li>
+            <li><label><input type="checkbox" /> Chicken breast — 500g</label></li>
+            <li><label><input type="checkbox" /> Quinoa — 300g</label></li>
+            <li><label><input type="checkbox" /> Yellow lentils (Toor dal) — 250g</label></li>
+            <li><label><input type="checkbox" /> Eggs — 12 pcs</label></li>
+            <li><label><input type="checkbox" /> Multigrain atta — 1 kg</label></li>
+            <li><label><input type="checkbox" /> Millet flour — 500g</label></li>
+            <li><label><input type="checkbox" /> Curd / Yogurt — 500g</label></li>
+            <li><label><input type="checkbox" /> Bell peppers — 4 pcs</label></li>
+            <li><label><input type="checkbox" /> Onions — 1 kg</label></li>
+            <li><label><input type="checkbox" /> Tomatoes — 500g</label></li>
+            <li><label><input type="checkbox" /> Green chilies — 100g</label></li>
+            <li><label><input type="checkbox" /> Ginger-garlic paste — 1 jar</label></li>
+            <li><label><input type="checkbox" /> Fish fillets — 500g</label></li>
+            <li><label><input type="checkbox" /> Chickpeas (Kabuli chana) — 500g</label></li>
+            <li><label><input type="checkbox" /> Fresh coriander — 1 bunch</label></li>
+            <li><label><input type="checkbox" /> Cumin, turmeric, garam masala, red chili powder</label></li>
+            <li><label><input type="checkbox" /> Olive oil / Mustard oil — 500ml</label></li>
+            <li><label><input type="checkbox" /> Lemons — 6 pcs</label></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ═══════════ SECTION: FOOD LOG ═══════════ -->
+      <section id="log" class="page-section">
+        <div class="section-intro">
+          <h2 class="page-title">Food <span class="accent">Log</span></h2>
+          <p class="page-desc">Log everything you eat and track your daily calories & protein intake in real time.</p>
+        </div>
+        <div class="card glass-card">
+          <div class="card-header"><h3>Add Custom Meal</h3></div>
+          <form class="log-form" id="log-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="log-name">Meal Name</label>
+                <input type="text" id="log-name" placeholder="e.g. Chicken Rice Bowl" required />
+              </div>
+              <div class="form-group">
+                <label for="log-cal">Calories</label>
+                <input type="number" id="log-cal" placeholder="kcal" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="log-pro">Protein (g)</label>
+                <input type="number" id="log-pro" placeholder="g" required />
+              </div>
+              <div class="form-group">
+                <label for="log-carb">Carbs (g)</label>
+                <input type="number" id="log-carb" placeholder="g" required />
+              </div>
+              <div class="form-group">
+                <label for="log-fat">Fats (g)</label>
+                <input type="number" id="log-fat" placeholder="g" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-glow">
+              <span class="material-symbols-outlined">add</span> Log Meal
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════ RECIPE MODAL ═══════════ -->
+  <div class="modal-overlay" id="recipe-modal">
+    <div class="modal glass-card">
+      <button class="modal-close" id="modal-close">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div class="modal-body" id="modal-body">
+        <!-- JS will populate -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ QUICK LOG MODAL ═══════════ -->
+  <div class="modal-overlay" id="quicklog-modal">
+    <div class="modal glass-card modal-sm">
+      <button class="modal-close" id="quicklog-close">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <h3 class="modal-title">Quick Log a Meal</h3>
+      <form class="log-form" id="quicklog-form">
+        <div class="form-group"><label>Meal Name</label><input type="text" id="ql-name" placeholder="e.g. Oats with banana" required /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Calories</label><input type="number" id="ql-cal" placeholder="kcal" required /></div>
+          <div class="form-group"><label>Protein (g)</label><input type="number" id="ql-pro" placeholder="g" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Carbs (g)</label><input type="number" id="ql-carb" placeholder="g" required /></div>
+          <div class="form-group"><label>Fats (g)</label><input type="number" id="ql-fat" placeholder="g" required /></div>
+        </div>
+        <button type="submit" class="btn-glow" style="width:100%">
+          <span class="material-symbols-outlined">add</span> Log It
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
